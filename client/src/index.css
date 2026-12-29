@@ -81,6 +81,7 @@ h1, h2, h3, h4 { font-family: 'Oswald', sans-serif; font-weight: 700; letter-spa
 .auth-wrapper { display: flex; align-items: center; justify-content: center; min-height: 68vh; }
 .auth-card { width: 100%; max-width: 440px; border-top: 4px solid var(--red); }
 .auth-logo { width: 76px; height: 76px; border-radius: 50%; border: 3px solid var(--orange); object-fit: cover; }
+.ai-helper-box { border-left: 4px solid var(--orange); background: #fffbf7; }
 
 .app-footer { margin-top: 3rem; padding: 1.5rem 0; background: var(--black); border-top: 3px solid var(--red); color: #cfcfcf; font-size: .88rem; }
 .app-footer strong { color: #fff; font-family: 'Oswald', sans-serif; letter-spacing: .04em; text-transform: uppercase; }

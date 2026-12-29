@@ -85,3 +85,7 @@ export const ambilAnggota = () => request('/anggota')
 export const buatAnggota = (body) => request('/anggota', { method: 'POST', body: JSON.stringify(body) })
 export const ubahAnggota = (id, body) => request(`/anggota/${id}`, { method: 'PATCH', body: JSON.stringify(body) })
 export const hapusAnggotaApi = (id) => request(`/anggota/${id}`, { method: 'DELETE' })
+
+// Endpoint AI (terproteksi JwtAuthGuard, hasil hanya untuk draf human-in-the-loop)
+export const parseAnggotaAi = (teks) =>
+  request('/ai/parse-anggota', { method: 'POST', body: JSON.stringify({ teks }) })
