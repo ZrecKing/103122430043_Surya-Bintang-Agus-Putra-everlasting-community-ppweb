@@ -73,3 +73,29 @@ h1, h2, h3, h4 { font-family: 'Oswald', sans-serif; font-weight: 700; letter-spa
 .community .btn { padding: .7rem 1.6rem; border-radius: .8rem; }
 
 .ke-atas { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 1030; width: 46px; height: 46px; border-radius: 50%; }
+
+.app-shell { min-height: 100vh; display: flex; flex-direction: column; }
+.app-main { flex: 1; }
+.user-pill { max-width: 190px; font-weight: 500; padding: .4rem .65rem; }
+
+.auth-wrapper { display: flex; align-items: center; justify-content: center; min-height: 68vh; }
+.auth-card { width: 100%; max-width: 440px; border-top: 4px solid var(--red); }
+.auth-logo { width: 76px; height: 76px; border-radius: 50%; border: 3px solid var(--orange); object-fit: cover; }
+
+.app-footer { margin-top: 3rem; padding: 1.5rem 0; background: var(--black); border-top: 3px solid var(--red); color: #cfcfcf; font-size: .88rem; }
+.app-footer strong { color: #fff; font-family: 'Oswald', sans-serif; letter-spacing: .04em; text-transform: uppercase; }
+
+/* 5. RESPONSIVE (NATIVE CSS MEDIA QUERIES) */
+@media (max-width: 768px) {
+  .banner { text-align: center; }
+  .banner img { max-width: 240px; }
+  .section-title h2 { font-size: 1.35rem; }
+  .community { padding: 2rem 1.25rem; }
+}
+
+@media (max-width: 576px) {
+  .stat-number { font-size: 1.35rem; }
+  .stat-icon { width: 38px; height: 38px; font-size: 1.15rem; }
+  .community img { max-width: 260px; }
+  .ke-atas { right: .85rem; bottom: .85rem; width: 42px; height: 42px; }
+}

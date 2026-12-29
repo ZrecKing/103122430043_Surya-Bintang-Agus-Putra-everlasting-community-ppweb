@@ -1,14 +1,93 @@
 @everlastLink = http://localhost:3000
+@token = GANTI_DENGAN_ACCESS_TOKEN_HASIL_LOGIN
 
-### GET semua anggota
+### ==========================================
+### MODUL 11: AUTENTIKASI JWT & KEAMANAN DASAR
+### ==========================================
+
+### 1. Registrasi akun baru -> 201 Created
+POST {{everlastLink}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "trainer@everlasting.club",
+  "password": "password123"
+}
+
+### 2. Registrasi email duplikat -> 409 Conflict
+POST {{everlastLink}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "trainer@everlasting.club",
+  "password": "password123"
+}
+
+### 3. Registrasi password terlalu pendek (< 8 karakter) -> 400 Bad Request
+POST {{everlastLink}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "pendek@everlasting.club",
+  "password": "123"
+}
+
+### 4. Login password salah -> 401 Unauthorized
+POST {{everlastLink}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "trainer@everlasting.club",
+  "password": "passwordsalah"
+}
+
+### 5. Login kredensial benar -> 200 OK (salin accessToken ke variabel @token di atas)
+POST {{everlastLink}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "trainer@everlasting.club",
+  "password": "password123"
+}
+
+### 6. Cek profil user saat ini dengan JWT -> 200 OK
+GET {{everlastLink}}/auth/me
+Authorization: Bearer {{token}}
+
+### 7. Uji Guard: GET /anggota TANPA token -> 401 Unauthorized
 GET {{everlastLink}}/anggota
 
-### GET satu anggota
-GET {{everlastLink}}/anggota/1
+### 8. Uji Guard: GET /anggota dengan token diubah/palsu -> 401 Unauthorized
+GET {{everlastLink}}/anggota
+Authorization: Bearer token-tidak-valid.xxx.yyy
 
-### POST
+### 9. Uji Rate Limiting pada Login (kirim 6x berturut-turut dalam 1 menit -> 429 Too Many Requests)
+###    Sekaligus cek tab Response Headers untuk melihat security header dari Helmet
+###    (Content-Security-Policy, X-Content-Type-Options, X-Frame-Options, Strict-Transport-Security, dll.)
+POST {{everlastLink}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "trainer@everlasting.club",
+  "password": "passwordsalah"
+}
+
+### ==========================================
+### CRUD ANGGOTA (TERPROTEKSI JWT GUARD)
+### ==========================================
+
+### GET semua anggota -> 200 OK
+GET {{everlastLink}}/anggota
+Authorization: Bearer {{token}}
+
+### GET satu anggota -> 200 OK
+GET {{everlastLink}}/anggota/1
+Authorization: Bearer {{token}}
+
+### POST tambah anggota -> 201 Created
 POST {{everlastLink}}/anggota
 Content-Type: application/json
+Authorization: Bearer {{token}}
 
 {
   "nama": "Hikaru",
@@ -19,34 +98,39 @@ Content-Type: application/json
   "tanggalBergabung": "2026-11-23"
 }
 
-### PATCH / UPDATE
+### PATCH ubah anggota -> 200 OK
 PATCH {{everlastLink}}/anggota/1
 Content-Type: application/json
+Authorization: Bearer {{token}}
 
 {
   "monthlyGain": 120,
   "status": "Jarang Aktif"
 }
 
-### DELETE
+### DELETE hapus anggota -> 200 OK
 DELETE {{everlastLink}}/anggota/1
+Authorization: Bearer {{token}}
 
 ### 404 NotFoundException
 GET {{everlastLink}}/anggota/999
+Authorization: Bearer {{token}}
 
-### 409 ConflictException
+### 409 ConflictException (trainerId duplikat)
 POST {{everlastLink}}/anggota
 Content-Type: application/json
+Authorization: Bearer {{token}}
 
 {
   "nama": "ZrecKing",
-  "trainerId": "600101778",
+  "trainerId": "123456789",
   "totalFans": 100
 }
 
-### 400 Validasi gagal
+### 400 Validasi gagal (ValidationPipe)
 POST {{everlastLink}}/anggota
 Content-Type: application/json
+Authorization: Bearer {{token}}
 
 {
   "nama": "H",
