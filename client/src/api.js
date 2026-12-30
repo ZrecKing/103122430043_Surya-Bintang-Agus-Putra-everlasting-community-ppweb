@@ -1,5 +1,7 @@
 // Lapisan akses API backend NestJS + manajemen token JWT
-const BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3000'
+const BASE_URL = (
+  import.meta.env.VITE_API_URL || 'http://localhost:3000'
+).replace(/\/+$/, '')
 const TOKEN_KEY = 'ecm_access_token'
 const USER_KEY = 'ecm_user'
 
